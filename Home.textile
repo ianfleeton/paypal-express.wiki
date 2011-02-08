@@ -5,6 +5,9 @@ Welcome to the paypal-express wiki!
 ** Get Payment details
 ** Complete the transaction
 * [[Recurring Payment]]
+** Setup transaction
+** Create Recurring Profile
+** Get subscription details
 * [[Debugging]]
 ** Use PayPal Sandbox
 ** Raw HTTP Request/Response
