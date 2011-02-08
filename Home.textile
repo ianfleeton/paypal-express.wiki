@@ -6,4 +6,5 @@ Welcome to the paypal-express wiki!
 ** Complete the transaction
 * [[Recurring Payment]]
 * [[Debugging]]
+** Use PayPal Sandbox
 ** Raw HTTP Request/Response

@@ -1,5 +1,9 @@
 h1. Debugging
 
+h2. Use PayPal Sandbox
+
+Call <code>Paypal.sandbox!</code> at first.
+
 h2. Raw HTTP Request/Response
 
 Since all request/response is via SSL, you can't use usual TCP tracking tools like tcpflow.
