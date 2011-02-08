@@ -1,0 +1,35 @@
+h1. Debugging
+
+h2. Raw HTTP Request/Response
+
+Since all request/response is via SSL, you can't use usual TCP tracking tools like tcpflow.
+If you need to do so, this code will help you.
+
+In this code,
+
+* <code>method</code> is RPC method (SetExpressCheckout etc.), not HTTP method.
+* <code>params</code> is request body parameters except for <code>METHOD</code> parameter.
+* <code>response</code> is response body parameters.
+
+<pre>
+module Paypal
+  module NVP
+    class Request
+      def post_with_debugger(method, params = {})
+        response = post_without_debugger(method, params)
+        puts <<-DEBUG
+#{method}
+==========
+#{params.to_query}
+----------
+#{response}
+==========
+
+DEBUG
+        response
+      end
+      alias_method_chain :post, :debugger
+    end
+  end
+end
+</pre
