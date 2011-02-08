@@ -14,8 +14,8 @@ request = Paypal::Express::Request.new(
 )
 payment_request = Paypal::Payment::Request.new(
   :currency_code => :JPY, # if nil, PayPal use USD as default
-  :amount => SET_YOUR_OWN,
-  :description => SET_YOUR_OWN
+  :amount        => SET_YOUR_OWN,
+  :description   => SET_YOUR_OWN
 )
 response = request.setup(payment_request)
 response.redirect_uri
@@ -42,9 +42,11 @@ h2. Complete the transaction
 Call <code>DoExpressCheckoutPayment</code> using this code.
 
 <pre>
-request.checkout!(
+response = request.checkout!(
   token,
   payer_id,
   payment_request
 )
+# inspect this attribute for more details
+response.payment_info
 </pre>
