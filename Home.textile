@@ -1,5 +1,9 @@
 Welcome to the paypal-express wiki!
 
-
+* [[Instant Payment]]
+** Setup transaction
+** Get Payment details
+** Complete the transaction
+* [[Recurring Payment]]
 * [[Debugging]]
 ** Raw HTTP Request/Response
