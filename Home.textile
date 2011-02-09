@@ -8,6 +8,8 @@ Welcome to the paypal-express wiki!
 ** Setup transaction
 ** Create Recurring Profile
 ** Get subscription details
+* [[Instant Payment Notification]] (IPN)
+** Verification
 * [[Debugging]]
 ** Use PayPal Sandbox
 ** Raw HTTP Request/Response
