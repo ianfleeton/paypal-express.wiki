@@ -14,3 +14,4 @@ Welcome to the paypal-express wiki!
 ** Use PayPal Sandbox
 ** Raw HTTP Request/Response
 * [[Digital Goods]]
+** Setup transaction
