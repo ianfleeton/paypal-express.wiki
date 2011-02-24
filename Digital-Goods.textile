@@ -1,9 +1,8 @@
 h1. Digital Goods
 
-h2. Setup transaction
+h2. For Instant Payment
 
-Both Instant/Recurring payment request are OK.
-This sample shows Instant one.
+Setup transaction as described in [[Instant Payment]] with <code>:category => :Digital</code> and use <code>popup_uri</code> instead of <code>redirect_uri</code>.
 
 <pre>
 request = Paypal::Express::Request.new(
@@ -28,4 +27,27 @@ response = request.setup(payment_request)
 response.popup_uri
 </pre>
 
-After that, [[Instant Payment]] or [[Recurring Payment]]
+After that, follow [[Instant Payment]]'s step.
+
+h2. For Recurring Payment
+
+Setup transaction as described in [[Recurring Payment]], and use <code>popup_uri</code> instead of <code>redirect_uri</code>.
+
+<pre>
+request = Paypal::Express::Request.new(
+  :username   => SET_YOUR_OWN,
+  :password   => SET_YOUR_OWN,
+  :signature  => SET_YOUR_OWN,
+  :return_url => SET_YOUR_OWN,
+  :cancel_url => SET_YOUR_OWN
+)
+payment_request = Paypal::Payment::Request.new(
+  :currency_code => :JPY, # if nil, PayPal use USD as default
+  :billing_type  => :RecurringPayments,
+  :billing_agreement_description => SET_YOUR_OWN
+)
+response = request.setup(payment_request)
+response.popup_uri
+</pre>
+
+After that, follow [[Recurring Payment]]'s step.
