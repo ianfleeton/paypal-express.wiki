@@ -15,7 +15,6 @@ request = Paypal::Express::Request.new(
 payment_request = Paypal::Payment::Request.new(
   :currency_code => :JPY, # if nil, PayPal use USD as default
   :amount        => SET_YOUR_OWN,
-  :description   => SET_YOUR_OWN,
   :items => [{
     :name => SET_YOUR_OWN,
     :description => SET_YOUR_OWN,
