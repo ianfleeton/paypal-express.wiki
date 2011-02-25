@@ -23,7 +23,7 @@ payment_request = Paypal::Payment::Request.new(
     :category => :Digital
   }]
 )
-response = request.setup(payment_request)
+response = request.setup(payment_request, :no_shipping => true)
 response.popup_uri
 </pre>
 
@@ -46,7 +46,7 @@ payment_request = Paypal::Payment::Request.new(
   :billing_type  => :RecurringPayments,
   :billing_agreement_description => SET_YOUR_OWN
 )
-response = request.setup(payment_request)
+response = request.setup(payment_request, :no_shipping => true)
 response.popup_uri
 </pre>
 
