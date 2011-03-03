@@ -15,3 +15,4 @@ Welcome to the paypal-express wiki!
 ** Raw HTTP Request/Response
 * [[Digital Goods]]
 ** Setup transaction
+* [[API Errors]]
