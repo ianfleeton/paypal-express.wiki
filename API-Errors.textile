@@ -9,7 +9,7 @@ begin
   # Invalid API Request
 rescue Paypal::Exception::APIError => e
   e.message # => 'PayPal API Error'
-  e.resposne # => Paypal::Exception::APIError::Response
+  e.response # => Paypal::Exception::APIError::Response
   e.response.details # => Array of Paypal::Exception::APIError::Response::Detail. This includes error details for each payment request.
 end
 </pre>
