@@ -8,9 +8,7 @@ Setup transaction as described in [[Instant Payment]] with <code>:category => :D
 request = Paypal::Express::Request.new(
   :username   => SET_YOUR_OWN,
   :password   => SET_YOUR_OWN,
-  :signature  => SET_YOUR_OWN,
-  :return_url => SET_YOUR_OWN,
-  :cancel_url => SET_YOUR_OWN
+  :signature  => SET_YOUR_OWN
 )
 payment_request = Paypal::Payment::Request.new(
   :currency_code => :JPY, # if nil, PayPal use USD as default
@@ -36,16 +34,14 @@ Setup transaction as described in [[Recurring Payment]], and use <code>popup_uri
 request = Paypal::Express::Request.new(
   :username   => SET_YOUR_OWN,
   :password   => SET_YOUR_OWN,
-  :signature  => SET_YOUR_OWN,
-  :return_url => SET_YOUR_OWN,
-  :cancel_url => SET_YOUR_OWN
+  :signature  => SET_YOUR_OWN
 )
 payment_request = Paypal::Payment::Request.new(
   :currency_code => :JPY, # if nil, PayPal use USD as default
   :billing_type  => :RecurringPayments,
   :billing_agreement_description => SET_YOUR_OWN
 )
-response = request.setup(payment_request, :no_shipping => true)
+response = request.setup(payment_request, YOUR_SUCCESS_CALBACK_URL, YOUR_CANCEL_CALBACK_URL, :no_shipping => true)
 response.popup_uri
 </pre>
 

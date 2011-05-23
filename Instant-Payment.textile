@@ -8,16 +8,14 @@ Call <code>SetExpressCheckout</code> using this code and let user redirect to th
 request = Paypal::Express::Request.new(
   :username   => SET_YOUR_OWN,
   :password   => SET_YOUR_OWN,
-  :signature  => SET_YOUR_OWN,
-  :return_url => SET_YOUR_OWN,
-  :cancel_url => SET_YOUR_OWN
+  :signature  => SET_YOUR_OWN
 )
 payment_request = Paypal::Payment::Request.new(
   :currency_code => :JPY, # if nil, PayPal use USD as default
   :amount        => SET_YOUR_OWN,
   :description   => SET_YOUR_OWN
 )
-response = request.setup(payment_request)
+response = request.setup(payment_request, YOUR_SUCCESS_CALBACK_URL, YOUR_CANCEL_CALBACK_URL)
 response.redirect_uri
 </pre>
 
