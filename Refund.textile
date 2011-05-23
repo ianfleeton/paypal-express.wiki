@@ -21,7 +21,7 @@ h2. Partial Refund
 ```ruby
 request.refund!(
   transaction_id,
-  :type => :Partial
+  :type          => :Partial
   :amount        => SET_YOUR_OWN,
   :currency_code => SET_YOUR_OWN, # Optional
   :invoice_id    => SET_YOUR_OWN, # Optional
