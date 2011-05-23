@@ -4,7 +4,7 @@ When PayPal API returns failure response, paypal-express raises <code>Paypal::Ex
 
 Since PayPal IPN API returns <code>Failure</code> as string and PayPal NVP API (includes Express API) returns Hash (form-urlencoded params), <code>Paypal::Exception::APIError#response</code> is String for IPN and <code>Paypal::Exception::APIError::Response</code> instance for NVP.
 
-<pre>
+```ruby
 begin
   # Invalid API Request
 rescue Paypal::Exception::APIError => e
@@ -12,7 +12,7 @@ rescue Paypal::Exception::APIError => e
   e.response # => Paypal::Exception::APIError::Response
   e.response.details # => Array of Paypal::Exception::APIError::Response::Detail. This includes error details for each payment request.
 end
-</pre>
+```
 
 See spec code for more details.
 

@@ -4,7 +4,7 @@ h2. Setup transaction
 
 Call <code>SetExpressCheckout</code> using this code and let user redirect to the given redirect URI.
 
-<pre>
+```ruby
 request = Paypal::Express::Request.new(
   :username   => SET_YOUR_OWN,
   :password   => SET_YOUR_OWN,
@@ -21,7 +21,7 @@ response = request.setup(
   YOUR_CANCEL_CALBACK_URL
 )
 response.redirect_uri
-</pre>
+```
 
 Assume the end-user approved the payment request on PayPal.com and redirect back to your site.
 In the redirect back request, you get <code>token</code> in query string.
@@ -30,7 +30,7 @@ h2. Create Recurring Profile
 
 Call <code>CreateRecurringPaymentsProfile</code> using this code.
 
-<pre>
+```ruby
 profile = Paypal::Payment::Recurring.new(
   :start_date => SET_YOUR_OWN,
   :description => 'iKnow! Subscription',
@@ -45,25 +45,25 @@ response = request.subscribe!(token, profile)
 # inspect this attribute for more details
 response.recurring
 response.recurring.identifier # => profile_id
-</pre>
+```
 
 h2. Get subscription details
 
 You can get recurring profile details anytime.
 Call <code>GetRecurringPaymentsProfileDetails</code> using this code.
 
-<pre>
+```ruby
 response = request.subscription(profile_id)
 # inspect this attribute for more details
 response.recurring
-</pre>
+```
 
 h2. Cancel (unsubscribe) / Suspend / Reactivate profile
 
 Call <code>ManageRecurringPaymentsProfileStatus</code> using this code.
 
-<pre>
+```ruby
 request.renew!(profile_id, :Cancel)
 request.renew!(profile_id, :Suspend)
 request.renew!(profile_id, :Reactivate)
-</pre>
+```

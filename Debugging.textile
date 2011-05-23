@@ -15,7 +15,7 @@ In this code,
 * <code>params</code> is request body parameters except for <code>METHOD</code> parameter.
 * <code>response</code> is response body parameters.
 
-<pre>
+```ruby
 module Paypal
   module NVP
     class Request
@@ -36,4 +36,4 @@ DEBUG
     end
   end
 end
-</pre>
+```

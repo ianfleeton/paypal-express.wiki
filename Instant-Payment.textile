@@ -4,7 +4,7 @@ h2. Setup transaction
 
 Call <code>SetExpressCheckout</code> using this code and let user redirect to the given redirect URI.
 
-<pre>
+```ruby
 request = Paypal::Express::Request.new(
   :username   => SET_YOUR_OWN,
   :password   => SET_YOUR_OWN,
@@ -21,7 +21,7 @@ response = request.setup(
   YOUR_CANCEL_CALBACK_URL
 )
 response.redirect_uri
-</pre>
+```
 
 Assume the end-user approved the payment request on PayPal.com and redirect back to your site.
 In the redirect back request, you get <code>token</code> and <code>PayerID</code> in query string.
@@ -30,20 +30,20 @@ h2. Get Payment details
 
 Call <code>GetExpressCheckoutDetails</code> using this code and ask the user for final approval.
 
-<pre>
+```ruby
 response = request.details(token)
 # inspect these attributes for more details
 response.payer
 response.amount
 response.ship_to
 response.payment_responses
-</pre>
+```
 
 h2. Complete the transaction
 
 Call <code>DoExpressCheckoutPayment</code> using this code.
 
-<pre>
+```ruby
 response = request.checkout!(
   token,
   payer_id,
@@ -51,4 +51,4 @@ response = request.checkout!(
 )
 # inspect this attribute for more details
 response.payment_info
-</pre>
+```

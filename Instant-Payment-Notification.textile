@@ -5,9 +5,9 @@ h2. Verification
 Assuming you are using Rails and can access to <code>request.raw_post</code>.
 Since PayPal requires you to sent all parameters in exactly same order and encoding, you will need to access raw POST body.
 
-<pre>
+```ruby
 Paypal::IPN.verify!(request.raw_post)
-</pre>
+```
 
 When it's valid, it returns <code>true</code>.
 Otherwise it raises <code>Paypal::APIError</code>.

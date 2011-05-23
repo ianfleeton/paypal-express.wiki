@@ -4,7 +4,7 @@ h2. For Instant Payment
 
 Setup transaction as described in [[Instant Payment]] with <code>:category => :Digital</code> and use <code>popup_uri</code> instead of <code>redirect_uri</code>.
 
-<pre>
+```ruby
 request = Paypal::Express::Request.new(
   :username   => SET_YOUR_OWN,
   :password   => SET_YOUR_OWN,
@@ -27,7 +27,7 @@ response = request.setup(
   :no_shipping => true
 )
 response.popup_uri
-</pre>
+```
 
 After that, follow [[Instant Payment]]'s step.
 
@@ -35,7 +35,7 @@ h2. For Recurring Payment
 
 Setup transaction as described in [[Recurring Payment]], and use <code>popup_uri</code> instead of <code>redirect_uri</code>.
 
-<pre>
+```ruby
 request = Paypal::Express::Request.new(
   :username   => SET_YOUR_OWN,
   :password   => SET_YOUR_OWN,
@@ -53,6 +53,6 @@ response = request.setup(
   :no_shipping => true
 )
 response.popup_uri
-</pre>
+```
 
 After that, follow [[Recurring Payment]]'s step.
