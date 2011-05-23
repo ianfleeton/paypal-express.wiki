@@ -40,7 +40,7 @@ profile = Paypal::Payment::Recurring.new(
 response = request.subscribe!(token, profile)
 # inspect this attribute for more details
 response.recurring
-response.recurring.identifer # => profile_id
+response.recurring.identifier # => profile_id
 </pre>
 
 h2. Get subscription details

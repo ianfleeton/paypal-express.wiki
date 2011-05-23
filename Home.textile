@@ -16,3 +16,4 @@ Welcome to the paypal-express wiki!
 * [[Debugging]]
 ** Use PayPal Sandbox
 ** Raw HTTP Request/Response
+* [[API Errors]]
