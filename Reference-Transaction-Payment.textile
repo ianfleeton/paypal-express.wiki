@@ -1,0 +1,68 @@
+h1. Reference Transaction Payment
+
+Official PayPal API document about Reference Transaction is here.
+https://cms.paypal.com/cms_content/US/en_US/files/developer/PP_EnterpriseExpressCheckout_AdvancedFeaturesGuide.pdf
+
+To use this feature, you need to make contract with PayPal.
+Contact to PayPal for details.
+
+h2. Setup transaction
+
+Call <code>SetExpressCheckout</code> using this code and let user redirect to the given redirect URI.
+
+```ruby
+request = Paypal::Express::Request.new(
+  :username   => SET_YOUR_OWN,
+  :password   => SET_YOUR_OWN,
+  :signature  => SET_YOUR_OWN
+)
+payment_request = Paypal::Payment::Request.new(
+  :billing_type  => :MerchantInitiatedBilling,
+  # Or ":billing_type => :MerchantInitiatedBillingSingleAgreement"
+  # Read official document for details
+  :billing_agreement_description => SET_YOUR_OWN
+)
+response = request.setup(
+  payment_request,
+  YOUR_SUCCESS_CALBACK_URL,
+  YOUR_CANCEL_CALBACK_URL
+)
+response.redirect_uri
+```
+
+Assume the end-user approved the payment request on PayPal.com and redirect back to your site.
+In the redirect back request, you get <code>token</code> in query string.
+
+h2. Create Reference Transaction Agreement
+
+Call <code>CreateBillingAgreement</code> using this code.
+
+```ruby
+response = request.agree! token, profile
+# inspect this attribute for more details
+response.reference
+response.reference.identifier # => reference_id
+```
+
+h2. Get agreement details
+
+You can get reference transaction agreement details anytime.
+Call <code>BillAgreementUpdate</code> using this code.
+
+NOTE: The API method is BillAgreement<b>Update</b>, but actually it is just <b>Fetching</b>.
+
+```ruby
+response = request.agreement reference_id
+# inspect this attribute for more details
+response.reference
+```
+
+h2. Revoke agreement
+
+Call <code>BillAgreementUpdate</code> using this code.
+
+NOTE: Here, it is actually <b>Updating</b> status as <b>Canceled</b>.
+
+```ruby
+request.revoke! reference_id
+```

@@ -8,6 +8,11 @@ Welcome to the paypal-express wiki!
 ** Setup transaction
 ** Create Recurring Profile
 ** Get subscription details
+* [[Reference Transaction Payment]]
+** Setup transaction
+** Create Reference Transaction Agreement
+** Get agreement details
+** Revoke agreement
 * [[Digital Goods]]
 ** For Instant Payment
 ** For Recurring Payment
