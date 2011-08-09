@@ -12,6 +12,7 @@ Welcome to the paypal-express wiki!
 ** Setup transaction
 ** Create Reference Transaction Agreement
 ** Get agreement details
+** Charge
 ** Revoke agreement
 * [[Digital Goods]]
 ** For Instant Payment

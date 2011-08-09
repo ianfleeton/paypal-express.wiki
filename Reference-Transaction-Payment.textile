@@ -57,6 +57,16 @@ response = request.agreement reference_id
 response.reference
 ```
 
+h2. Charge
+
+Once you got a billing agreement (represented by <code>reference_id</code>), you can charge money anytime.
+Since there are no "Schedule" which Recurring payment has, you need to call <code>DoReferenceTransaction</code> each time you charge.
+
+```ruby
+request.charge! reference_id, 100 # Charge $100
+request.charge! reference_id, 100, :currency_code => :JPN # Charge ¥100
+```
+
 h2. Revoke agreement
 
 Call <code>BillAgreementUpdate</code> using this code.
