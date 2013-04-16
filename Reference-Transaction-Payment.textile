@@ -40,8 +40,8 @@ Call <code>CreateBillingAgreement</code> using this code.
 ```ruby
 response = request.agree! token, profile
 # inspect this attribute for more details
-response.reference
-response.reference.identifier # => reference_id
+response.billing_agreement
+response.billing_agreement.identifier # => billing_agreement_id
 ```
 
 h2. Get agreement details
@@ -52,9 +52,9 @@ Call <code>BillAgreementUpdate</code> using this code.
 NOTE: The API method is BillAgreement<b>Update</b>, but actually it is just <b>Fetching</b>.
 
 ```ruby
-response = request.agreement reference_id
+response = request.agreement billing_agreement_id
 # inspect this attribute for more details
-response.reference
+response.billing_agreement
 ```
 
 h2. Charge
@@ -63,8 +63,8 @@ Once you got a billing agreement (represented by <code>reference_id</code>), you
 Since there are no "Schedule" which Recurring payment has, you need to call <code>DoReferenceTransaction</code> each time you charge.
 
 ```ruby
-request.charge! reference_id, 100 # Charge $100
-request.charge! reference_id, 100, :currency_code => :JPN # Charge ¥100
+request.charge! billing_agreement_id, 100 # Charge $100
+request.charge! billing_agreement_id, 100, :currency_code => :JPN # Charge ¥100
 ```
 
 h2. Revoke agreement
@@ -74,5 +74,5 @@ Call <code>BillAgreementUpdate</code> using this code.
 NOTE: Here, it is actually <b>Updating</b> status as <b>Canceled</b>.
 
 ```ruby
-request.revoke! reference_id
+request.revoke! billing_agreement_id
 ```
