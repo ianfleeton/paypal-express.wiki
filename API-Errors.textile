@@ -17,7 +17,7 @@ end
 See spec code for more details.
 
 ref.) API Error Codes - PayPal Developers
-https://developer.paypal.com/webapps/developer/docs/classic/api/errorcodes/
+"https://developer.paypal.com/webapps/developer/docs/classic/api/errorcodes/":https://developer.paypal.com/webapps/developer/docs/classic/api/errorcodes/
 
 h2. Appendix
 
