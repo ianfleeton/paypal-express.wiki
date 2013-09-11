@@ -27,6 +27,12 @@ response.redirect_uri
 Assume the end-user approved the payment request on PayPal.com and redirect back to your site.
 In the redirect back request, you get <code>token</code> and <code>PayerID</code> in query string.
 
+Remember that if you are in development and you want to use a sandbox account, you must enable sandbox mode in development.rb
+
+```ruby
+Paypal.sandbox!
+```
+
 h2. Get Payment details
 
 Call <code>GetExpressCheckoutDetails</code> using this code and ask the user for final approval.
