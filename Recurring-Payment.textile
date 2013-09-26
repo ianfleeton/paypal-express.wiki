@@ -28,12 +28,12 @@ In the redirect back request, you get <code>token</code> in query string.
 
 h2. Create Recurring Profile
 
-Call <code>CreateRecurringPaymentsProfile</code> using this code.
+Call <code>CreateRecurringPaymentsProfile</code> using this code. Ensure the description matches the description in the PaymentRequest.
 
 ```ruby
 profile = Paypal::Payment::Recurring.new(
   :start_date => SET_YOUR_OWN,
-  :description => 'iKnow! Subscription',
+  :description => SET_YOUR_OWN,
   :billing => {
     :period        => SET_YOUR_OWN, # ie.) :Month, :Week
     :frequency     => SET_YOUR_OWN,
