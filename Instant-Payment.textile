@@ -15,6 +15,10 @@ payment_request = Paypal::Payment::Request.new(
   :description   => FOO,    # item description
   :quantity      => 1,      # item quantity
   :amount        => 1.00,   # item value
+  :custom_fields => {
+    CARTBORDERCOLOR: "C00000",
+    LOGOIMG: URI.join(root_url, view_context.image_path("low_logo_paypal.png"))
+  }
 )
 response = request.setup(
   payment_request,
