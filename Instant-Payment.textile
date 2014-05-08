@@ -17,7 +17,7 @@ payment_request = Paypal::Payment::Request.new(
   :amount        => 1.00,   # item value
   :custom_fields => {
     CARTBORDERCOLOR: "C00000",
-    LOGOIMG: URI.join(root_url, view_context.image_path("logo.png"))
+    LOGOIMG: "https://example.com/logo.png"
   }
 )
 response = request.setup(
