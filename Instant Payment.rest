@@ -5,6 +5,13 @@ h2. Setup transaction
 Call <code>SetExpressCheckout</code> using this code and let user redirect to the given redirect URI.
 
 ```ruby
+
+paypal_options = {
+  no_shipping: true, # if you want to disable shipping information
+  allow_note: false, # if you want to disable notes
+  pay_on_paypal: true #if you want to commit the transaction in paypal instead of your site
+}
+
 request = Paypal::Express::Request.new(
   :username   => SET_YOUR_OWN,
   :password   => SET_YOUR_OWN,
@@ -23,7 +30,8 @@ payment_request = Paypal::Payment::Request.new(
 response = request.setup(
   payment_request,
   YOUR_SUCCESS_CALBACK_URL,
-  YOUR_CANCEL_CALBACK_URL
+  YOUR_CANCEL_CALBACK_URL,
+  paypal_options  # Optional
 )
 response.redirect_uri
 ```
