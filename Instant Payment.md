@@ -1,11 +1,10 @@
-h1. Instant Payment
+# Instant Payment
 
-h2. Setup transaction
+## Setup transaction
 
 Call <code>SetExpressCheckout</code> using this code and let user redirect to the given redirect URI.
 
 ```ruby
-
 paypal_options = {
   no_shipping: true, # if you want to disable shipping information
   allow_note: false, # if you want to disable notes
@@ -45,7 +44,7 @@ Remember that if you are in development and you want to use a sandbox account, y
 Paypal.sandbox!
 ```
 
-h2. Get Payment details
+## Get Payment details
 
 Call <code>GetExpressCheckoutDetails</code> using this code and ask the user for final approval.
 
@@ -58,7 +57,7 @@ response.ship_to
 response.payment_responses
 ```
 
-h2. Complete the transaction
+## Complete the transaction
 
 Call <code>DoExpressCheckoutPayment</code> using this code.
 
