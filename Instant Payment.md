@@ -8,7 +8,7 @@ Call <code>SetExpressCheckout</code> using this code and let user redirect to th
 paypal_options = {
   no_shipping: true, # if you want to disable shipping information
   allow_note: false, # if you want to disable notes
-  pay_on_paypal: true #if you want to commit the transaction in paypal instead of your site
+  pay_on_paypal: true # if you don't plan on showing your own confirmation step
 }
 
 request = Paypal::Express::Request.new(
@@ -44,9 +44,13 @@ Remember that if you are in development and you want to use a sandbox account, y
 Paypal.sandbox!
 ```
 
-## Get Payment details
+## Optionally: show a confirmation step
 
-Call <code>GetExpressCheckoutDetails</code> using this code and ask the user for final approval.
+if you specified `pay_on_paypal: true` in the first step, you can skip this bit and move straight to completing the transaction, below.
+
+If you didn't specify `pay_on_paypal: true` in the first step, it falls on you to show a confirmation step to the user.
+
+Call <code>GetExpressCheckoutDetails</code> using this code to get the details to show in that confirmation step.
 
 ```ruby
 response = request.details(token)
@@ -58,6 +62,8 @@ response.payment_responses
 ```
 
 ## Complete the transaction
+
+Whether or not you specified `pay_on_paypal: true`, you need to confirm the payment when your success callback URL is called.
 
 Call <code>DoExpressCheckoutPayment</code> using this code.
 
