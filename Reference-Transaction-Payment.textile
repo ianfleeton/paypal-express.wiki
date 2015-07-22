@@ -64,7 +64,7 @@ Since there are no "Schedule" which Recurring payment has, you need to call <cod
 
 ```ruby
 request.charge! billing_agreement_id, 100 # Charge $100
-request.charge! billing_agreement_id, 100, :currency_code => :JPN # Charge ¥100
+request.charge! billing_agreement_id, 100, :currency_code => :JPY # Charge ¥100
 ```
 
 h2. Revoke agreement
