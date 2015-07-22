@@ -38,7 +38,7 @@ h2. Create Reference Transaction Agreement
 Call <code>CreateBillingAgreement</code> using this code.
 
 ```ruby
-response = request.agree! token, profile
+response = request.agree! token
 # inspect this attribute for more details
 response.billing_agreement
 response.billing_agreement.identifier # => billing_agreement_id
