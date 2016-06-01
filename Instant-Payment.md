@@ -28,8 +28,8 @@ payment_request = Paypal::Payment::Request.new(
 )
 response = request.setup(
   payment_request,
-  YOUR_SUCCESS_CALBACK_URL,
-  YOUR_CANCEL_CALBACK_URL,
+  YOUR_SUCCESS_CALLBACK_URL,
+  YOUR_CANCEL_CALLBACK_URL,
   paypal_options  # Optional
 )
 response.redirect_uri
