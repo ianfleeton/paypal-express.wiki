@@ -18,9 +18,9 @@ In this code,
 ```ruby
 module Paypal
   module NVP
-    class Request
-      def post_with_debugger(method, params = {})
-        response = post_without_debugger(method, params)
+    module Debugger
+      def post(method, params = {})
+        response = super
         puts <<-DEBUG
 #{method}
 ==========
@@ -32,7 +32,10 @@ module Paypal
 DEBUG
         response
       end
-      alias_method_chain :post, :debugger
+    end
+
+    class Request
+      prepend Debugger
     end
   end
 end
