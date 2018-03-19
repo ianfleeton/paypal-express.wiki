@@ -17,11 +17,11 @@ request = Paypal::Express::Request.new(
   :signature  => SET_YOUR_OWN
 )
 payment_request = Paypal::Payment::Request.new(
-  :currency_code => :JPY,   # if nil, PayPal use USD as default
-  :description   => FOO,    # item description
-  :quantity      => 1,      # item quantity
-  :amount        => 1.00,   # item value
-  :custom_fields => {
+  currency_code: :JPY,               # if nil, PayPal uses USD as default
+  description:   FOO,                # item description
+  quantity:      1,                  # item quantity
+  amount:        BigDecimal('1.00'), # item value
+  custom_fields: {
     CARTBORDERCOLOR: "C00000",
     LOGOIMG: "https://example.com/logo.png"
   }
